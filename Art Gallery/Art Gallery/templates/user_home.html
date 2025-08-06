@@ -1,0 +1,151 @@
+{% extends 'user_index.html' %}
+
+{% block banner %}
+<h1 style="color: #fff;font-weight: 800;">Welcome - {{name}}</h1>
+<h5 style="color: #ed6d6d;">scroll down for viewing artworks</h5> 
+{% endblock %}
+
+{% block services %}
+{% endblock %}
+
+{% block remove %}
+{% endblock %}
+
+
+<!--/Blog-Posts-->
+{% block post %}
+<section class="w3l-blog py-5" id="blog">
+  <div class="container py-lg-5 py-md-4 py-2">
+    <div class="title-content text-center">
+      <h3 class="title-w3l pb-sm-o pb-2 text-center"> GALLERY</h3>
+      <h6 class="title-subhny text-center">Happy Customers</h6>
+      
+      
+    </div>
+    <div class="row inner-sec-w3ls">
+      <!--/services-grids-->
+      {% for row in view_artworks %}
+      <div class="col-lg-4 col-md-6 about-in blog-grid-info text-left mt-5">
+        <div class="card img">
+          <div class="card-body img">
+            <a href="/static/media/{{ row.uploadimage }}" class="d-block">
+              <img src="/static/media/{{ row.uploadimage }}" alt="" class="img-fluid radius-image">
+            </a>
+            <!-- <div class="blog-des mt-4">
+              <h6 class="card-cap mb-2"><a href="blog-single.html">Investigations</a></h6>
+              <h5 class="card-title mb-2"><a href="blog-single.html">The Right Choice For Your Health Care Needs.</a>
+              </h5>
+              <ul class="admin-post mb-3">
+                <li>
+                  <span class="fa fa-user-o"></span><a href="#admin"> by Admin</a>
+                </li>
+                <li>
+                  <p><span class="fa fa-clock-o"></span> Jan 22,2021</p>
+                </li>
+                <li>
+                  <a href="#comments"><span class="fa fa-comments-o"></span> 3</a>
+                </li>
+              </ul>
+            </div> -->
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  </div>
+</section>
+{% endblock %}
+<!--//Blog-Posts-->
+
+{% block content6 %}
+{% endblock %}
+
+{% block testimonials %}
+<!-- testimonials section -->
+<section class="w3l-clients w3l-test pb-5" id="testimonials">
+  <div class="midd-w3 py-5">
+    <div class="container py-lg-5 py-md-4 pt-2 pb-lg-5">
+      <div class="title-content text-center">
+        <h6 class="title-subhny text-center">Arts </h6>
+        <h3 class="title-w3l mb-sm-5 mb-4 pb-sm-o pb-2 text-center">Arts</h3>
+      </div>
+      
+         <!--/search-right-->
+         <form class="search position-relative" method="post" action="#testimonials">
+          {% csrf_token %}
+          <div class="row" >
+          <div class="col-md-4">
+            <input type="text" class="form-control" name="s_art_name" placeholder="Search by Art Name" >
+          </div>
+          <div class="col-md-1">
+            <input type="submit" name="search" id="" value="search" class="btn btn-success" style="float: right;">
+          </div>
+
+          <div class="col-md-4">
+            <select name="cat_id" id="" class="form-control">
+              <option value="1">Select Category</option>
+              {% for i in cate %}
+              <option value="{{ i.category_id }}">{{ i.category_name }}</option>
+              {% endfor %}
+            </select>
+            <!-- <input type="text" class="form-control" name="search" placeholder="Search by Art Name" required=""> -->
+          </div>
+          <div class="col-md-1">
+            <input type="submit" name="filter_cat" id="" value="Filter" class="btn btn-success" style="float: right;">
+          </div>
+        </div>
+        </form>
+
+        <!--//search-right-->
+      
+
+      <div class="row inner-sec-w3ls">
+        
+        <!--/services-grids-->
+        {% for i in view_arts %}
+        <div class="col-lg-4 col-md-6 about-in blog-grid-info text-left mt-5">
+          <div class="card img">
+            <div class="card-body img">
+              <a href="/static/media/{{ i.image }}" class="d-block">
+                <img src="/static/media/{{ i.image }}" alt="" class="img-fluid radius-image">
+              </a>
+              <div class="blog-des mt-4">
+                <h6 class="card-cap mb-2"><a href="/user_view_art/{{i.arts_id}}">{{ i.arts_name }}</a></h6>
+                <h5 class="card-title mb-2"><a href="/user_view_art/{{i.arts_id}}">Category : {{ i.category.category_name }}</a>
+                </h5>
+                <p>Price : <span class="">₹</span>{{i.amount }}/-</p>
+                
+              </div>
+              {% if i in booked %}
+              
+              <P style="color: #f41111;">UN-AVAILABLE</P>
+              {% else %}
+              <div class="col-md-6">
+                <a href="/user_book_art/{{ i.arts_id }}" class="btn btn-success">BUY</a>
+                <a href="/user_add_to_wishlist/{{ i.arts_id }}" class="btn btn-warning">WISHLIST</a>
+            </div>
+            {% endif %}
+            </div>
+        
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+<script type="text/javascript">
+  (function(d, m){
+      var kommunicateSettings = 
+          {"appId":"5c081921764502672c9dbe096cb33fc2","popupWidget":true,"automaticChatOpenOnNavigation":true};
+      var s = document.createElement("script"); s.type = "text/javascript"; s.async = true;
+      s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+      var h = document.getElementsByTagName("head")[0]; h.appendChild(s);
+      window.kommunicate = m; m._globals = kommunicateSettings;
+  })(document, window.kommunicate || {});
+/* NOTE : Use web server to view HTML files as real-time update will not work if you directly open the HTML file in the browser. */
+</script>
+<!-- //testimonials section -->
+{% endblock %}

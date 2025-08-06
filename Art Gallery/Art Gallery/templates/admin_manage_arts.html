@@ -1,0 +1,152 @@
+{% extends 'admin_index.html' %} 
+ 
+{% block content1 %}
+
+<div class="container pt-3 pb-2 mb-3 border-bottom">
+       <div class="col-lg-8">
+           
+        {% if e_view_art %}
+            <h1>Edit Arts </h1>
+            <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+        {% else %}
+            <h1>Add Arts </h1>
+            <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+        {% endif %}
+
+           <div class="card">
+              
+               <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">Category</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                        {% if e_view_art %}
+                                <input type="text" required name="aname" readonly value="{% for i in e_view_art %} {{ i.category.category_name }} {% endfor %}" class="form-control" placeholder="Enter Art Name"  >
+                        {% else %}
+                            <select name="cat_id" id="" required class="form-control">
+                                
+                                    {% for i in view_cat %}
+                                    <option value="{{ i.category_id }}">{{ i.category_name }}</option>
+                                    {% endfor %}
+                                
+                            </select>
+                        {% endif %}
+                    </div>
+                </div>
+
+
+                <div class="row mb-3">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">Size</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                        
+                            <select name="size" id="" required class="form-control">
+                                
+                                    {% for i in view_size %}
+                                    <option value="{{ i.size_det_id }}">{{ i.size_details }}</option>
+                                    {% endfor %}
+                                
+                            </select>
+                       
+                    </div>
+                </div>
+
+                   <div class="row mb-3">
+                       <div class="col-sm-3">
+                           <h6 class="mb-0">Art Name </h6>
+                       </div>
+                       <div class="col-sm-9 text-secondary">
+                           <input type="text" style="text-transform:capitalize;" autocomplete="off" required name="aname" class="form-control" value="{% if e_view_art %}{% for i in e_view_art %} {{ i.arts_name }} {% endfor %}{% endif %}" placeholder="Enter Art Name"  >
+                       </div>
+                   </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Art Image </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            {% if e_view_art %}
+                            
+                                {% for i in e_view_art %} 
+                                <img src="/static/media/{{i.image }} "  alt="" width="150px"><br>
+                                <input type="file" name="aimage" required class="form-control" accept="image/*" >
+                                
+                                {% endfor %}
+                            {% else %}
+                                <input type="file" name="aimage" required class="form-control"  accept="image/*">
+                            {% endif %}
+                       
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Art Amount </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="number" min="0"  required  name="aamount" class="form-control" placeholder="Enter Amount" value="{% if e_view_art %}{% for i in e_view_art %}{{ i.amount }}{% endfor %}{% endif %}" >
+                        </div>
+                    </div>
+
+
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Art Description </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <textarea name="des" required id=""  class="form-control" cols="30" rows="10">{% if e_view_art %}{% for i in e_view_art %}{{ i.a_description }}{% endfor %}{% endif %}</textarea>
+                        </div>
+                    </div>
+
+                   <div class="row">
+                       <div class="col-sm-3"></div>
+                       <div class="col-sm-9 text-secondary">
+                            <input type="submit" class="btn btn-primary px-4" {% if e_view_art %} name="edit_arts" value="Update" {% else %} name="add_arts" value="Add" {% endif %} >  
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </form>
+   </div>
+</div>
+
+{% endblock %}
+
+{% block content2 %}
+
+
+<h2>Arts Details</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th>Sl No.</th>
+              <th>Category Name</th>
+              <th>Size</th>
+              <th>Description</th>
+              <th>Art Name</th>
+              <th>Art Amount</th>
+              <th>Art Image</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in view_art %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ row.category.category_name }}</td>
+              <td>{{ row.size_det.size_details }}</td>
+              <td><textarea name="" id="" cols="25" rows="5" class="form-control">{{ row.a_description }}</textarea></td>
+              <td>{{ row.arts_name }}</td>
+              <td>{{ row.amount }}</td>
+              <td><a href="/static/media/{{ row.image }}" style="text-decoration: none;"><img src="/static/media/{{ row.image }}" alt="{{ row.image }}" width="150px">
+                <br><span style="color: red;">Click To View Image</span></a></td>
+                <td><a href="?e_arts_id={{ row.arts_id }}">Edit</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+{% endblock %}

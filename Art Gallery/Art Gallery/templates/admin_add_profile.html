@@ -1,0 +1,98 @@
+ {% extends 'admin_index.html' %} 
+ 
+ {% block content1 %}
+
+
+ <script>
+    function validateInput(event) {
+      var inputValue = event.target.value;
+      var regex = /^[a-zA-Z]+$/;
+      if (!regex.test(inputValue)) {
+        event.target.value = inputValue.slice(0, -1);
+      }
+    }
+  </script>
+  <script>
+    function validatenumber(event) {
+  var inputValue = event.target.value;
+  var regex = /^\d{0,10}$/;
+  if (!regex.test(inputValue)) {
+  event.target.value = inputValue.slice(0, -1);
+  }
+  }
+  </script>
+
+
+<div class="container pt-3 pb-2 mb-3 border-bottom">
+        <div class="col-lg-8">
+            
+            <h1>My Profile </h1>
+
+            <div class="card">
+                <form action="admin_add_profile" method="post">
+                    {% csrf_token %}
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Full Name </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="text" name="name" style="text-transform:capitalize;" autocomplete="off" class="form-control" {% if pro %} value="{% for i in pro %}{{i.name}}{% endfor %}" {% else %} placeholder="Enter Full Name" {% endif %}>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Email</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="email" name="email"  class="form-control" {% if pro %}  value="{% for i in pro %}{{i.email}}{% endfor %}" {% else %} placeholder="Enter Email" {% endif %} >
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Phone</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="number" min="0" minlength="10" maxlength="10" oninput="validatenumber(event)" name="phone" class="form-control" {% if pro %}  value="{% for i in pro %}{{i.phone}}{% endfor %}" {% else %} placeholder="Enter Phone Number" {% endif %}>
+                        </div>
+                    </div>
+                    <!-- <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Mobile</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="text" class="form-control" value="(320) 380-4539">
+                        </div>
+                    </div> -->
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Place</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="text" required style="text-transform:capitalize;" autocomplete="off" name="place" class="form-control" {% if pro %}  value="{% for i in pro %}{{i.place}}{% endfor %}" {% else %} placeholder="Enter Place" {% endif %}>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3"></div>
+                        <div class="col-sm-9 text-secondary">
+                            {% if pro %}
+                                <input type="hidden" class="btn btn-primary px-4" name="pro_id" value="{% for i in pro %}{{i.profile_id}}{% endfor %}">
+                                <input type="submit" class="btn btn-primary px-4" name="edit_pro" value="Edit Profile">
+                                <!-- <a href="/edit_pro/{% for i in pro %}{{i.profile_id}}{% endfor %}" class="btn btn-primary px-4">Edit Profile</a> -->
+                            {% else %}
+                                <input type="submit" class="btn btn-primary px-4" name="add_pro" value="Add Profile">
+                                <!-- <a href="" class="btn btn-primary px-4">Add Profile</a> -->
+                            {% endif %}
+                            <!-- <input type="button" class="btn btn-primary px-4" value="Save Changes"> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+ {% endblock %}
+
+ {% block content2 %}
+ {% endblock %}

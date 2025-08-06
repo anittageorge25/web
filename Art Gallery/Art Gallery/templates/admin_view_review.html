@@ -1,0 +1,68 @@
+{% extends 'admin_index.html' %} 
+ 
+{% block content1 %}
+
+<div class="container pt-3 pb-2 mb-3 border-bottom">
+       <div class="col-lg-8">
+           
+           <h1>Review </h1>
+
+           <div class="card">
+            {% if view_rev %}
+               <form action="" method="post" enctype="multipart/form-data">
+                   {% csrf_token %}
+               <div class="card-body">
+                {% for r in view_rev %}
+                   <div class="row mb-3">
+                       <div class="col-sm-3">
+                           <h6 class="mb-0">Art Name </h6>
+                       </div>
+                       <div class="col-sm-9 text-secondary">
+                           <input type="text" disabled name="aname" class="form-control"  value="{{ art_name }}" >
+                       </div>
+                   </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Rating </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="text" disabled name="aimage" class="form-control" value="{{ r.rate }}/5" >
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Review</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <textarea name="" id="" cols="30" disabled rows="3" class="form-control" >{{ r.review_des }}</textarea>
+                           
+                        </div>
+                    </div>
+                   
+                   {% endfor %}
+               </div>
+           </div>
+       </form>
+       {% else %}
+       <h3 class="m-3" id="blink" style="color: red;">There is no review added yet...</h3>
+
+        <script type="text/javascript">
+            var blink = 
+                document.getElementById('blink');
+    
+            setInterval(function () {
+                blink.style.opacity = 
+                (blink.style.opacity == 0 ? 1 : 0);
+            }, 1000); 
+        </script>
+
+       {% endif %}
+   </div>
+</div>
+
+{% endblock %}
+
+{% block content2 %}
+
+
+{% endblock %}

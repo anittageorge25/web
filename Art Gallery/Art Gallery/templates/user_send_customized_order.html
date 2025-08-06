@@ -1,0 +1,266 @@
+{% extends 'user_index.html' %}
+
+
+{% block main_banner %}
+    {% block banner %}
+    
+    {% endblock %}
+{% endblock %}
+
+
+
+
+{% block services %}
+{% endblock %}
+
+{% block remove %}
+
+{% block art_content %}
+{% endblock %}
+
+{% endblock %}
+
+<!--/Blog-Posts-->
+{% block post %}
+
+{% endblock %}
+<!--//Blog-Posts-->
+
+{% block content6 %}
+<section class="w3l-content-3 py-5" >
+    <!-- /content-6-section -->
+    <div class="content-3-info py-3">
+      <div class="container py-lg-4">
+        <div class="row appointment-formw3">
+          <div class="col-lg-6 welcome-left">
+            <!-- <h6 class="title-subhny mb-2">Free Appointment</h6>
+            <h3 class="title-w3l two mb-3">Make an Appointment</h3>
+            <p class="mb-3">
+              We believe in providing the best possible care to all our existing patients and welcomenew patients to
+              sample.</p>
+            <p>Lorem ipsum dolor sit amet,Ea consequuntur illum facere aperiam sequi optio adipisicing.</p>
+            <a class="btn btn-style btn-outline-light mt-sm-5 mt-4 mr-2" href="#">
+              Contact Us</a> -->
+          </div>
+          <div class="col-lg-6 free-appointment pl-lg-5 mt-5">
+            <div class="appointment-form">
+              <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="fields-grid">
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Caption</span>
+                      <input type="text" name="caption"   placeholder="Enter Caption" >
+                    </div>
+                  </div>
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Image</span>
+                      <input type="file" name="image"    required>
+                    </div>
+                  </div>
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="email" name="email" placeholder="Enter Email" required="">
+                    </div>
+                  </div> -->
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="text" name="phone" placeholder="Enter Number" required="">
+                    </div>
+                  </div> -->
+
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="date" name="date" placeholder="Set a Date" required="">
+                    </div>
+                  </div> -->
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Category Details</span>
+                      <select  required="Specialization" name="cat_id" id="mySelect" >
+                        <option value="0">Select Category</option>
+                        {% for c in cat %}
+                        <option value="{{ c.category_id }}">{{ c.category_name }}</option>
+                       
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Size Details</span>
+                      <select  required="Specialization" name="size_id" id="mySelect" onchange="myFunction()" >
+                        <option value="0">Select Size</option>
+                        {% for s in siz %}
+                        <option value="{{ s.size_det_id }}">{{ s.size_details }}</option>
+                       
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="appointment-form-field">
+                    <span>Description</span>
+                 
+                  <textarea name="des" id="" cols="30" rows="10" required class="form-control"></textarea>
+                </div>
+              </div>
+
+              <div class="appointment-form-field">
+                <span>Expected Delivery Date</span>
+             
+             <input type="date" min="{{today}}" name="edate" required class="form-control">
+            </div>
+
+            <div class="appointment-form-field">
+              <span>Framed</span>
+              <select name="frame" id="" required class="form-control">
+                <option value="yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+          </div>
+        </div>
+          </div>
+
+          
+                  
+                 
+                </div>
+                <div class="appointment-btn text-lg-right">
+                  <button type="submit" name="cust_book" class="btn btn-style btn-primary mt-4">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ################################################################ -->
+
+  
+<!-- <select id="comboA" onchange="getComboA(this)">
+    <option value="">Select combo</option>
+    <option value="Value1">Text1</option>
+    <option value="Value2">Text2</option>
+    <option value="Value3">Text3</option>
+  </select> -->
+
+  
+<!-- <script >
+    function getComboA(selectObject) {
+  var value = selectObject.value; 
+  alert(value) 
+  console.log(value);
+}
+</script> -->
+
+<!-- ################################################################ -->
+
+
+<script>
+    function myFunction() {
+        let a = document.getElementById("art_amt").value;
+        let x = document.getElementById("mySelect").value;
+        let myArray = x.split("-");
+        sm=parseFloat(a)+parseFloat(myArray[1])
+        document.getElementById("demo").value=sm
+    }
+    </script>
+
+
+<!-- ################################################################ -->
+
+
+
+
+
+
+{% endblock %}
+
+
+
+
+{% block testimonials %}
+<!-- testimonials section -->
+<section class="w3l-clients w3l-test pb-5" id="testimonials">
+  <div class="midd-w3 py-5">
+    <div class="container py-lg-5 py-md-4 pt-2 pb-lg-5">
+      <div class="title-content text-center">
+        <h6 class="title-subhny text-center">Bookings </h6>
+        <h3 class="title-w3l mb-sm-5 mb-4 pb-sm-o pb-2 text-center">My Bookings</h3>
+      </div>
+      <div class="row inner-sec-w3ls">
+        <!--/services-grids-->
+        {% for i in view_cust_book %}
+        <div class="col-lg-4 col-md-6 about-in blog-grid-info text-left mt-5">
+          <div class="card img">
+            <div class="card-body img">
+              <a href="/static/media/{{ i.image }}" class="d-block">
+                <img src="/static/media/{{ i.image }}" alt="" class="img-fluid radius-image">
+              </a>
+              <div class="blog-des mt-4">
+                <h6 class="card-cap mb-2">Caption : {{ i.caption }}</h6>
+                <p class="card-title mb-2">Category : {{ i.category.category_name}}
+                </p>
+                <p class="card-title mb-2">Size Details : {{ i.size_det.size_details }} - ₹{{ i.size_det.amount }}/-
+                </p>
+                {% if i.status == 'Accepted' or i.status == 'Pending' %}
+                  <p>Total Payable Amount : <span class=""></span><span style="color: rgb(146, 11, 11);font-weight: 600;">{{i.amount }}/-</span></p>
+                {% else %}
+                  <p>Total Paid Amount : <span style="color: rgb(13, 90, 13);font-weight: 700;">₹{{ i.amount }}/-</span></p>
+                {% endif %}
+                <p>Requested Date : <span class=""></span>{{i.date }}</p>
+                <!-- <p>Status : <span class=""></span>{{i.status }}</p> -->
+                
+                    {% if i.status == 'Accepted' and i.amount != 'NA' %}
+                    <!-- <a href="/user_make_cust_payment/{{ i.request_det_id }}/{{i.amount }}" style="color: rgb(146, 11, 11);"><b>Complete Your Payment</b></a> -->
+                    <a href="/user_make_payment/{{ i.request_det_id }}/{{i.amount }}/cust_payment" style="color: rgb(146, 11, 11);"><b>Complete Your Payment</b></a>
+                    {% elif i.status == 'Pending' and i.amount == 'NA' %}
+                        <span style="color: rgb(146, 11, 11);"><b>Please Wait For The Confirmation</b></span>
+                    {% else %}
+                        <span style="color: rgb(13, 90, 13);"><b>{{i.status }}</b> 
+                          <a href="/user_add_cust_review/{{ i.request_det_id }}">
+                            <span style="float: right;margin-right: 2em;" class="btn btn-info btn-sm"> Review</span>
+                          </a>
+                        </span>
+
+                    {% endif %}</p>
+                <!-- <p>
+                    {% if i.status == 'Pending' %}
+                        <span style="color: rgb(146, 11, 11);"><b>Payable Amount : ₹{{i.amount }}/-</b></span>
+                    {% else %}
+                        <span style="color: rgb(13, 90, 13);"><b>Total Amount Paid : ₹{{i.amount }}/-</b></span>
+                    {% endif %}
+                </p> -->
+                    <!-- {% if i.status == 'Paid' %}
+                            <a href="/user_add_review/{{ i.booking_id }}"  class="btn btn-info">Add Review</a>
+                    {% endif %} -->
+                
+              </div>
+            </div>
+        
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- //testimonials section -->
+{% endblock %}
+
+

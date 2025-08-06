@@ -1,0 +1,56 @@
+{% extends 'admin_index.html' %} 
+ 
+{% block content1 %}
+
+
+{% endblock %}
+
+{% block content2 %}
+
+
+<h2 class="my-3">Bookings</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th>Sl No.</th>
+              <th>User Details</th>
+              <th>Art Name</th>
+              <th>Category</th>
+              <th>Art Amount</th>
+              <th>Size Details</th>
+              <th>Size Amount</th>
+              <th>Order Date</th>
+              <th>Total Amount</th>
+              <th>Order Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in view_bookings %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ row.user.fname }} {{ row.user.lname }}</td>
+              <td>{{ row.arts.arts_name }}</td>
+              <td>{{ row.arts.category.category_name }}</td>
+              <td>{{ row.arts.amount }}/-</td>
+              <td>{{ row.size_det.size_details }}</td>
+              <td>{{ row.size_det.amount }}/-</td>
+              <td>{{ row.date }}</td>
+              {% if row.status == "Paid" or row.status == "delivered" %}
+                <td style="color: rgb(16, 110, 16);font-weight: 700;">{{ row.amount }}/-</td>
+                <td style="color: rgb(16, 110, 16);font-weight: 700;">{{ row.status }} <br>
+                <span><a href="/admin_view_review/{{ row.booking_id }}/{{ row.arts.arts_name }}">View Review</a></span></td>
+              {% else %}
+                <td style="color: rgb(134, 12, 12);font-weight: 700;">{{ row.amount }}/-</td>
+                <td style="color: rgb(134, 12, 12);font-weight: 700;">{{ row.status }}</td>
+              {% endif %}
+              {% if row.status == "Paid" %}
+              <td><a style="color: rgb(16, 110, 16);font-weight: 700;" href="/admin_update_order_status/{{row.booking_id}}">Delivered</a></td>
+              {% endif %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+{% endblock %}

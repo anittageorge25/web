@@ -1,0 +1,186 @@
+{% extends 'user_index.html' %}
+
+
+{% block nav %}
+<div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+    <ul class="navbar-nav mx-lg-auto">
+        <li class="nav-item active">
+            <a class="nav-link" href="/user_home">Home</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_update_profile">My Profile</a>
+        </li>
+        <!--<li class="nav-item">
+              <a class="nav-link" href="/user_home#blog">Gallery</a>
+            </li>
+            
+          </a> -->
+        <li class="nav-item">
+            <a class="nav-link" href="/user_home#testimonials">Arts</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_view_my_bookings">My Bookings</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_send_customized_order">Customized Order</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_send_complaint">Complaints</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_view_wishlist">Wishlist</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/user_view_about_us">About Artist</a>
+          </li>
+        <li class="nav-item">
+            <a class="nav-link" href="/">Sign Out</a>
+        </li>
+        <li class="search-bar ml-lg-3 mr-lg-5 mt-lg-0 mt-4">
+
+    </ul>
+
+</div>
+
+{% endblock %}
+
+{% block main_banner %}
+{% block banner %}
+
+{% endblock %}
+{% endblock %}
+
+
+
+
+{% block services %}
+{% endblock %}
+
+{% block remove %}
+
+{% block art_content %}
+{% endblock %}
+
+{% endblock %}
+
+
+
+{% block content6 %}
+<section class="w3l-content-3 py-5">
+    <!-- /content-6-section -->
+    <div class="content-3-info py-3">
+        <div class="container py-lg-4">
+            <div class="row appointment-formw3">
+                <div class="col-lg-3 ">
+
+                </div>
+                <div class="col-lg-6 free-appointment pl-lg-5 mt-5">
+                    <div style="color: rgb(240, 243, 246);" class="appointment-form">
+                        <h4 style="color: rgb(36, 108, 180);">Hi , Its me MUHAMMAD IRSHAD</h4>
+                        <b><hr></b>
+                        <h6> " Welcome to my art-selling website, where you can browse and purchase unique and high-quality artworks.
+                            My mission is to connect art lovers with exceptional artworks.
+                            <br>
+                            <br>
+                            <br>
+                             This platform is designed to make it easy for you to discover and purchase artworks that suit your taste and budget. 
+                             I believe that art has the powerto inspire, delight, and transform us. I am very  passionate about creating a space where I can showcase my 
+                             and art lovers can find pieces that speak to them.
+                             
+                             <br>
+                             <br>
+                             <br>
+                             Thank you for visiting my website, and I hope you enjoy 
+                             browsing my collection of artworks. If you have any questions or feedback, please don't hesitate to reach 
+                             out to me. I am always happy to hear from you. Try our CHATBOT too "
+                             <br>
+                             <br>
+                             <br>
+
+                             irshad@gmail.com 
+                             <br>
+                             <br>
+                             ph.no: 9605125267
+
+
+                             </bfr>
+                            
+                        </h6>
+
+                        <br> <img src="static/me.jpg" style="width: 11.7cm; height: 10cm; ">
+
+                        <!-- <form action="" method="post">
+                            {% csrf_token %}
+
+                            <div class="">
+                                <div class="styled-input">
+                                    <span>Name</span>
+                                    <div class="appointment-form-field">
+                                        <input type="text" readonly value="{{q.name}}" required
+                                            class="form-control" name="name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="">
+                                <div class="styled-input">
+                                    <span>Place</span>
+                                    <div class="appointment-form-field">
+                                        <input type="text" value="{{q.place}}" readonly required class="form-control" name="pl">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="">
+                                <div class="styled-input">
+                                    <span>Phone</span>
+                                    <div class="appointment-form-field">
+                                        <input type="text" value="{{q.phone}}" readonly required class="form-control" name="ph">
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="">
+                                <div class="styled-input">
+                                    <span>Email</span>
+                                    <div class="appointment-form-field">
+                                        <input type="email" value="{{q.email}}" readonly required class="form-control" name="em">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+    function myFunction() {
+        let a = document.getElementById("art_amt").value;
+        let x = document.getElementById("mySelect").value;
+        let myArray = x.split("-");
+        sm = parseFloat(a) + parseFloat(myArray[1])
+        document.getElementById("demo").value = sm
+    }
+</script>
+
+
+
+
+
+
+{% endblock %}
+
+
+
+{% block testimonials %}
+
+{% endblock %}
+
+{% block post %}
+{% endblock %}

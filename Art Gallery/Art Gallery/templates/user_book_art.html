@@ -1,0 +1,162 @@
+{% extends 'user_index.html' %}
+
+
+{% block main_banner %}
+    {% block banner %}
+    
+    {% endblock %}
+{% endblock %}
+
+
+
+
+{% block services %}
+{% endblock %}
+
+{% block remove %}
+
+{% block art_content %}
+{% endblock %}
+
+{% endblock %}
+
+<!--/Blog-Posts-->
+{% block post %}
+
+{% endblock %}
+<!--//Blog-Posts-->
+
+{% block content6 %}
+<section class="w3l-content-3 py-5" >
+    <!-- /content-6-section -->
+    <div class="content-3-info py-3">
+      <div class="container py-lg-4">
+        <div class="row appointment-formw3">
+          <div class="col-lg-6 welcome-left">
+            <!-- <h6 class="title-subhny mb-2">Free Appointment</h6>
+            <h3 class="title-w3l two mb-3">Make an Appointment</h3>
+            <p class="mb-3">
+              We believe in providing the best possible care to all our existing patients and welcomenew patients to
+              sample.</p>
+            <p>Lorem ipsum dolor sit amet,Ea consequuntur illum facere aperiam sequi optio adipisicing.</p>
+            <a class="btn btn-style btn-outline-light mt-sm-5 mt-4 mr-2" href="#">
+              Contact Us</a> -->
+          </div>
+          <div class="col-lg-6 free-appointment pl-lg-5 mt-5">
+            <div class="appointment-form">
+              <form action="" method="post">
+                {% csrf_token %}
+                <div class="fields-grid">
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Art Name</span>
+                      <input type="text"  name="fullname" readonly value="{% for i in view_arts %} {{ i.arts_name }} {% endfor %}" placeholder="Full Name" required="">
+                    </div>
+                  </div>
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="email" name="email" placeholder="Enter Email" required="">
+                    </div>
+                  </div> -->
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="text" name="phone" placeholder="Enter Number" required="">
+                    </div>
+                  </div> -->
+
+                  <!-- <div class="styled-input">
+
+                    <div class="appointment-form-field">
+
+                      <input type="date" name="date" placeholder="Set a Date" required="">
+                    </div>
+                  </div> -->
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Size Details</span>
+                      <select  required="Specialization" name="size_id" id="mySelect" onchange="myFunction()" >
+                        <option value="0">Select Size</option>
+                        {% for s in siz %}
+                        <option value="{{ s.size_det_id }}-{{ s.amount }}">{{ s.size_details }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                   <div class="styled-input">
+                    <span>Art Amount</span>
+                    <div class="appointment-form-field">
+                      <input type="text" name="amount" readonly id="art_amt" value="{% for i in view_arts %}{{ i.amount }}{% endfor %}" placeholder="Set a Date" required="">
+                    </div>
+                  </div>
+                  <div class="styled-input">
+                    <span>Total Amount</span>
+                    <div class="appointment-form-field">
+                      <input type="text" name="tamount" readonly id="demo" value="" placeholder="Total Amount" required="">
+                    </div>
+                  </div>
+                </div>
+                <div class="appointment-btn text-lg-right">
+                  <button type="submit" name="buy_art" class="btn btn-style btn-primary mt-4">Book</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ################################################################ -->
+
+  
+<!-- <select id="comboA" onchange="getComboA(this)">
+    <option value="">Select combo</option>
+    <option value="Value1">Text1</option>
+    <option value="Value2">Text2</option>
+    <option value="Value3">Text3</option>
+  </select> -->
+
+  
+<!-- <script >
+    function getComboA(selectObject) {
+  var value = selectObject.value; 
+  alert(value) 
+  console.log(value);
+}
+</script> -->
+
+<!-- ################################################################ -->
+
+
+<script>
+    function myFunction() {
+        let a = document.getElementById("art_amt").value;
+        let x = document.getElementById("mySelect").value;
+        let myArray = x.split("-");
+        sm=parseFloat(a)+parseFloat(myArray[1])
+        document.getElementById("demo").value=sm
+    }
+    </script>
+
+
+<!-- ################################################################ -->
+
+
+
+
+
+
+{% endblock %}
+
+
+
+{% block testimonials %}
+{% endblock %}
+
+

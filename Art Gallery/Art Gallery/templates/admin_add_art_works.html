@@ -1,0 +1,65 @@
+{% extends 'admin_index.html' %} 
+ 
+{% block content1 %}
+
+<div class="container pt-3 pb-2 mb-3 border-bottom">
+       <div class="col-lg-8">
+           
+           <h1>Add Art Works </h1>
+
+           <div class="card">
+               <form action="" method="post" enctype="multipart/form-data">
+                   {% csrf_token %}
+               <div class="card-body">
+              
+              
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">Art Image </h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            <input type="file" required name="aimage" class="form-control"  >
+                        </div>
+                    </div>
+                  
+                   <div class="row">
+                       <div class="col-sm-3"></div>
+                       <div class="col-sm-9 text-secondary">
+                            <input type="submit" class="btn btn-primary px-4" name="add_art_works" value="Add">  
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </form>
+   </div>
+</div>
+
+{% endblock %}
+
+{% block content2 %}
+
+
+<h2>Art Works</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-sm">
+          {% comment %} <thead>
+            <tr>
+              <th>#</th>
+              <th>Category Name</th>
+              <th>Art Name</th>
+              <th>Art Amount</th>
+              <th>Art Image</th>
+            </tr>
+          </thead> {% endcomment %}
+          <tbody>
+            {% for row in view_art_works %}
+            <tr>
+                <td><a href="/static/media/{{ row.uploadimage }}" style="text-decoration: none;"><img src="/static/media/{{ row.uploadimage }}" alt="{{ row.uploadimage }}" width="150px">
+                <br><span style="color: red;">Click To View Image</span></a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+{% endblock %}

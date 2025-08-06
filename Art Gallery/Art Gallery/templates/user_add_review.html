@@ -1,0 +1,181 @@
+{% extends 'user_index.html' %}
+
+
+{% block nav %}
+<div class="collapse navbar-collapse" id="navbarTogglerDemo02" >
+    <ul class="navbar-nav mx-lg-auto" >
+      <li class="nav-item active">
+        <a class="nav-link" href="/user_home">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#testimonials">Arts</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#blog">Art Works</a>
+      </li>
+      
+      
+      <li class="nav-item">
+        <a class="nav-link" href="/user_view_my_bookings">My Bookings</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/user_send_customized_order">Customized Order</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/user_send_complaint">Complaints</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/user_view_wishlist">Wishlist</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/user_view_about_us">About Artist</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/">Sign Out</a>
+      </li>
+
+    </ul>
+
+  </div>
+  
+{% endblock %}
+
+{% block main_banner %}
+    {% block banner %}
+    
+    {% endblock %}
+{% endblock %}
+
+
+
+
+{% block services %}
+{% endblock %}
+
+{% block remove %}
+
+{% block art_content %}
+{% endblock %}
+
+{% endblock %}
+
+<!--/Blog-Posts-->
+{% block post %}
+
+{% endblock %}
+<!--//Blog-Posts-->
+
+{% block content6 %}
+
+<style>
+  .rating input[type="radio"] {
+  display: none;
+}
+.rating label:before {
+  content: "\2606";
+}
+.rating label:hover:before,
+.rating label:hover ~ label:before,
+.rating input[type="radio"]:checked ~ label:before {
+  content: "\2605";
+  color: #ffcc00;
+}
+
+</style>
+
+
+
+
+<section class="w3l-content-3 py-5" >
+    <!-- /content-6-section -->
+    <div class="content-3-info py-3">
+      <div class="container py-lg-4">
+        <div class="row appointment-formw3">
+          <div class="col-lg-3 ">
+           
+          </div>
+          <div class="col-lg-6 free-appointment pl-lg-5 mt-5">
+            <div class="appointment-form">
+                <h1>Review</h1><hr>
+              <form action="" method="post">
+                {% csrf_token %}
+                <div class="">
+                  <div class="styled-input">
+
+                    <div class="appointment-form-field">
+                        <span>Ratings </span>
+                <div class="rating">
+                   
+                  <input type="radio" id="star5" name="rating" value="5" {% if view_rev %}{% if view_rev.rate == "5" %} checked {% endif %}{% endif %}>
+                  <label for="star5">5 stars</label>
+                  <input type="radio" id="star4" name="rating" value="4" {% if view_rev %}{% if view_rev.rate == "4" %} checked {% endif %}{% endif %}>
+                  <label for="star4">4 stars</label>
+                  <input type="radio" id="star3" name="rating" value="3" {% if view_rev %}{% if view_rev.rate == "3" %} checked {% endif %}{% endif %}>
+                  <label for="star3">3 stars</label>
+                  <input type="radio" id="star2" name="rating" value="2" {% if view_rev %}{% if view_rev.rate == "2" %} checked {% endif %}{% endif %}>
+                  <label for="star2">2 stars</label>
+                  <input type="radio" id="star1" name="rating" value="1" {% if view_rev %}{% if view_rev.rate == "1" %} checked {% endif %}{% endif %}>
+                  <label for="star1">1 star</label>
+      
+                  <!-- <input type="submit" name="add_rating" id="" value="Rate" class="btn btn-success btn-sm"> -->
+                </div>
+                        
+
+                    </div>
+                  </div>
+                  
+                   <div class="styled-input">
+                    <span>Review</span>
+                    <div class="appointment-form-field">
+                        <textarea name="rev_des" id="" required cols="30" rows="10" placeholder="Enter your review description" {% if view_rev %} readonly {% endif %}>{% if view_rev %}{{ view_rev.review_des }}{% endif %}</textarea>
+                     </div>
+                  </div>
+                </div>
+
+                {% if not view_rev %}
+                <div class="appointment-btn text-lg-right">
+                  <button type="submit" name="add_review" class="btn btn-style btn-primary mt-4">Add</button>
+                </div>
+                {% endif %}
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<script>
+    function myFunction() {
+        let a = document.getElementById("art_amt").value;
+        let x = document.getElementById("mySelect").value;
+        let myArray = x.split("-");
+        sm=parseFloat(a)+parseFloat(myArray[1])
+        document.getElementById("demo").value=sm
+    }
+    </script>
+
+
+
+
+    <script>
+      const ratingInputs = document.querySelectorAll('.rating input[type="radio"]');
+      ratingInputs.forEach(input => {
+        input.addEventListener('click', () => {
+          console.log('Selected rating:', input.value);
+        });
+      });
+      
+      </script> 
+      
+
+
+{% endblock %}
+
+
+
+{% block testimonials %}
+{% endblock %}
+
+
